@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPK Pemilihan Karyawan Terbaik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-layer">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="shell">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="ti ti-briefcase"></i></div>
+        <div class="brand-name">SPK Karyawan</div>
+        <div class="brand-sub">Metode SAW</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-label">Menu Utama</span>
+        <button class="nav-item active" data-page="dashboard" onclick="gotoPage('dashboard')">
+          <i class="ti ti-layout-dashboard"></i> Dashboard
+        </button>
+        <button class="nav-item" data-page="kriteria" onclick="gotoPage('kriteria')">
+          <i class="ti ti-list-check"></i> Kriteria
+        </button>
+        <button class="nav-item" data-page="alternatif" onclick="gotoPage('alternatif')">
+          <i class="ti ti-users"></i> Alternatif
+        </button>
+
+        <span class="nav-label">Analisis</span>
+        <button class="nav-item" data-page="ranking" onclick="gotoPage('ranking')">
+          <i class="ti ti-trophy"></i> Hasil Ranking
+        </button>
+        <button class="nav-item" data-page="proses" onclick="gotoPage('proses')">
+          <i class="ti ti-math"></i> Proses SAW
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <div class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title" id="topbar-title">Dashboard</div>
+          <div class="topbar-sub" id="topbar-sub">Ringkasan sistem pendukung keputusan</div>
+        </div>
+        <div class="topbar-right">
+          <span class="bobot-pill ok" id="bobot-pill">Bobot: 100%</span>
+          <button class="btn btn-primary btn-sm" onclick="gotoPage('ranking')">
+            <i class="ti ti-calculator"></i> Hitung Ranking
+          </button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="content">
+
+        <!-- ──────── PAGE: DASHBOARD ──────── -->
+        <div class="page active" id="page-dashboard">
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <i class="ti ti-users stat-icon"></i>
+              <div class="stat-label">Total Kandidat</div>
+              <div class="stat-val" id="s-kandidat">4</div>
+              <div class="stat-hint">karyawan terdaftar</div>
+            </div>
+            <div class="stat-card">
+              <i class="ti ti-list-check stat-icon"></i>
+              <div class="stat-label">Total Kriteria</div>
+              <div class="stat-val" id="s-kriteria">5</div>
+              <div class="stat-hint">kriteria aktif</div>
+            </div>
+            <div class="stat-card">
+              <i class="ti ti-trophy stat-icon"></i>
+              <div class="stat-label">Karyawan Terpilih</div>
+              <div class="stat-val" style="font-size:14px;padding-top:5px" id="s-terbaik">—</div>
+              <div class="stat-hint">peringkat pertama</div>
+            </div>
+            <div class="stat-card">
+              <i class="ti ti-chart-bar stat-icon"></i>
+              <div class="stat-label">Skor Tertinggi</div>
+              <div class="stat-val" style="color:#f0c96a" id="s-skor">—</div>
+              <div class="stat-hint">nilai SAW</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+            <div class="card">
+              <div class="card-title"><i class="ti ti-list-check"></i> Kriteria Aktif</div>
+              <table>
+                <thead><tr><th>Nama</th><th>Bobot</th><th>Tipe</th></tr></thead>
+                <tbody id="dash-kr-list"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-title"><i class="ti ti-users"></i> Daftar Kandidat</div>
+              <table>
+                <thead><tr><th>Nama Karyawan</th><th style="text-align:right">Rata-rata</th></tr></thead>
+                <tbody id="dash-alt-list"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i class="ti ti-info-circle"></i> Panduan Penggunaan</div>
+            <div class="guide-grid">
+              <div class="guide-box">
+                <i class="ti ti-list-check"></i>
+                <b>1. Kriteria</b>
+                <span>Atur kriteria &amp; bobot penilaian</span>
+              </div>
+              <div class="guide-box">
+                <i class="ti ti-users"></i>
+                <b>2. Alternatif</b>
+                <span>Input nilai setiap karyawan</span>
+              </div>
+              <div class="guide-box">
+                <i class="ti ti-trophy"></i>
+                <b>3. Ranking</b>
+                <span>Lihat hasil perankingan SAW</span>
+              </div>
+              <div class="guide-box">
+                <i class="ti ti-math"></i>
+                <b>4. Proses SAW</b>
+                <span>Detail matriks &amp; perhitungan</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /page-dashboard -->
+
+        <!-- ──────── PAGE: KRITERIA ──────── -->
+        <div class="page" id="page-kriteria">
+          <div class="card">
+            <div class="card-title"><i class="ti ti-list-check"></i> Kelola Kriteria Penilaian</div>
+            <div class="kr-hdr">
+              <span>Nama Kriteria</span>
+              <span>Bobot (%)</span>
+              <span>Tipe</span>
+              <span></span>
+            </div>
+            <div id="kriteria-list"></div>
+            <div class="row-gap">
+              <button class="btn btn-sm" onclick="tambahKriteria()">
+                <i class="ti ti-plus"></i> Tambah Kriteria
+              </button>
+            </div>
+            <div class="notice">
+              <strong>Benefit</strong> = nilai besar lebih baik (contoh: kinerja, komunikasi).<br>
+              <strong>Cost</strong> = nilai kecil lebih baik (contoh: jumlah absensi, keluhan).<br>
+              <strong>Skala Penilaian</strong> = daftar pilihan yang muncul sebagai dropdown saat input nilai karyawan. Isi nilai angka dan label teksnya (contoh: 5 = Sangat Bagus).<br>
+              Total bobot semua kriteria harus = <strong>100%</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- ──────── PAGE: ALTERNATIF ──────── -->
+        <div class="page" id="page-alternatif">
+          <div class="card">
+            <div class="card-title"><i class="ti ti-users"></i> Kelola Data Karyawan (Alternatif)</div>
+            <div class="tbl-wrap">
+              <table>
+                <thead id="alt-head"></thead>
+                <tbody id="alt-body"></tbody>
+              </table>
+            </div>
+            <div class="row-gap">
+              <button class="btn btn-sm" onclick="tambahAlt()">
+                <i class="ti ti-plus"></i> Tambah Karyawan
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="gotoPage('ranking')">
+                <i class="ti ti-calculator"></i> Hitung Ranking ↗
+              </button>
+            </div>
+            <div class="notice">Isi nilai setiap karyawan sesuai satuan masing-masing kriteria yang sudah ditentukan.</div>
+          </div>
+        </div>
+
+        <!-- ──────── PAGE: RANKING ──────── -->
+        <div class="page" id="page-ranking">
+          <div class="stat-grid" id="rank-summary"></div>
+          <div class="card">
+            <div class="card-title"><i class="ti ti-trophy"></i> Hasil Ranking Karyawan Terbaik</div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:50px">Rank</th>
+                    <th>Nama Karyawan</th>
+                    <th style="width:110px">Skor SAW</th>
+                    <th style="width:110px">Progress</th>
+                    <th style="width:180px">Kategori</th>
+                  </tr>
+                </thead>
+                <tbody id="hasil-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ──────── PAGE: PROSES SAW ──────── -->
+        <div class="page" id="page-proses">
+
+          <div class="card">
+            <div class="card-title"><i class="ti ti-table"></i> Langkah 1 — Matriks Keputusan Awal (X)</div>
+            <div class="formula">Nilai asli dari setiap alternatif (karyawan) terhadap setiap kriteria. Data diambil langsung dari halaman <strong>Alternatif</strong>.</div>
+            <div id="awal-panel"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i class="ti ti-math"></i> Langkah 2 — Normalisasi Matriks (R)</div>
+            <div class="formula">Setiap nilai dinormalisasi agar bisa dibandingkan secara adil antar kriteria yang berbeda skala.</div>
+            <div id="matriks-panel"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i class="ti ti-list-numbers"></i> Langkah 3 — Skor Tertimbang &amp; Total (V)</div>
+            <div class="formula">Setiap nilai normalisasi dikalikan bobotnya lalu dijumlahkan. Hasil akhir <strong>V</strong> menentukan peringkat karyawan.</div>
+            <div id="skor-panel"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><i class="ti ti-chart-bar"></i> Visualisasi Perbandingan</div>
+            <div id="chart-skor-panel"></div>
+          </div>
+
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /shell -->
+
+  <script src="script.js"></script>
+</body>
+</html>
